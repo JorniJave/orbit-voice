@@ -1,15 +1,24 @@
 {
   "name": "orbit-voice",
-  "version": "1.0.0",
-  "private": true,
-  "engines": {
-    "node": ">=22.14"
-  },
+  "version": "2.0.0",
+  "description": "Discord multi-guild private rooms + LFG join-to-create generators",
+  "main": "run.cjs",
   "scripts": {
-    "start": "node app.js",
-    "test": "node --test"
+    "start": "node run.cjs",
+    "test": "node test.cjs && node run.cjs check en && node run.cjs check ru",
+    "register": "node run.cjs register"
+  },
+  "engines": {
+    "node": ">=22.14 <23"
   },
   "dependencies": {
-    "discord.js": "^14.18.0"
-  }
+    "acorn": "^8.19.2",
+    "better-sqlite3": "^11.8.1",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true
+  },
+  "private": true
 }

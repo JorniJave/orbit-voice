@@ -1,12 +1,21 @@
 {
   "language": "en",
+  "guildId": "",
+  "clientId": "",
   "title": "Orbit Voice",
   "color": "#765AF6",
-  "guildId": "",
-  "generatorId": "",
-  "teamId": "",
-  "categoryId": "",
-  "limit": 5,
-  "prefix": "◇",
-  "teamPrefix": "LFG"
+  "privilegedIntents": false,
+  "settings": {
+    "managerUserIds": [],
+    "managerRoleIds": [],
+    "createCooldownMs": 5000,
+    "staffRoleIds": [],
+    "privateRoleIds": []
+  },
+  "timers": {
+    "createCooldownMs": 1200,
+    "maxChannelNameLength": 100
+  },
+  "generators": [],
+  "commandScope": "guild"
 }

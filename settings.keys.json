@@ -1,0 +1,11 @@
+[
+  "categoryId",
+  "logChannelId",
+  "panelChannelId",
+  "privateRoleIds",
+  "managerRoleIds",
+  "managerUserIds",
+  "unverifiedRoleId",
+  "staffRoleIds",
+  "createCooldownMs"
+]

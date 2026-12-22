@@ -1,21 +1,56 @@
-# Orbit Voice
+# Orbit Voice · v2
 
-[Русский](README.ru.md) · Node.js 22.14+ · Discord.js 14 · SQLite
+[Русский](README.ru.md) · Node.js 22.14+ (22.x) · discord.js 14 · SQLite
 
-Temporary Discord voice rooms with private and team generators, owner controls and automatic cleanup.
+Private voice rooms and team finder with owner controls, saved preferences, permissions, regions and cleanup.
 
-## Start a dedicated bot
+## Install
 
-1. Create a bot in the [Discord Developer Portal](https://discord.com/developers/applications). Install it on one server with `bot` and `applications.commands`. Grant View Channels, Send Messages and Embed Links plus the permissions below. Startup replaces this application's slash commands on that server.
-2. Run `npm ci`. Copy `config.example.json` to `config.json`. Enable Developer Mode in Discord and copy IDs as quoted strings. Set `guildId`, `language` (`en` or `ru`), `title` and hex `color`. Command names stay in English.
-3. Set DISCORD_TOKEN in your hosting secrets or copy `.env.example` to `.env` and fill it locally. Keep both local files out of Git.
+1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Install with `bot` and `applications.commands`. Grant View Channels, Send Messages, Embed Links, Attach Files and Read Message History. See additional permissions below.
+2. Run `npm ci` and `npm test`. Copy `config.example.json` to `config.json`. Set the application `clientId` and server `guildId` as quoted strings. Set `language` to `en` or `ru`, then customize `title` and `color`. Command names stay stable. Edit wording in [locales](locales).
+3. Set `DISCORD_TOKEN` in host secrets or a local `.env` based on the example. Keep it out of Git. Run `npm run register`, then `npm start`. Registration replaces this application's commands on the selected server. Register again and restart after changing languages.
+4. Run a single instance from the root, persist `data/` across deployments and allow writes to `.runtime/`. Install a font such as DejaVu Sans on Linux. Version 2 uses a different database schema. Back up v1 and start with a new config. Old records are not imported automatically.
 
-## Orbit Voice
+## First run
 
-Create two voice channels and one category. Set `generatorId` for locked rooms, `teamId` for open groups and `categoryId` for the resulting rooms. Choose `prefix`, `teamPrefix` and `limit` (1–99 seats). Grant Manage Channels, Manage Roles, Connect and Move Members across both generators and the destination.
+Grant Manage Channels, Manage Roles, Connect and Move Members. Add Mute and Deafen Members for moderation. Run `/setup` for a new category and `/rooms presets` for ready-made generators, or configure existing voice channels in `generators`. Join and leave with a second account. Use `/roompanel` to restore controls.
 
-Join either generator. The bot moves you into a new room. While inside, use `/lock`, `/unlock`, `/invite`, `/limit`, `/rename` or `/transfer` to another occupant. Locking blocks new connections except explicit invites and administrators. Empty managed rooms are removed, including on restart. Transfer before leaving an occupied room.
+For an open team set `mode: "template"` and `locked: false`. Templates support `hidden`, `bitrate`, `rtc_region`, `allowed_role_ids`, `text_in_voice`, `{username}` and `{seq}`. Generators are keyed by trigger channel ID. Back up live categories before resetting.
 
-## Hosting and testing
+## Commands
 
-Run `npm test` offline after installation, then `npm start` from the project root. Tests use mock Discord events and in-memory SQLite. Verify permissions on a test server first. Run one instance, persist and back up `data/`, and restart after config changes. Edit the paired English and Russian strings in `app.js` to change the wording.
+`/roompanel` · `/rooms` · `/settings` · `/setup` · `/voice`
+
+## config.json excerpt
+
+Merge with the example and replace IDs. See [settings keys](settings.keys.json). Configured fields are reapplied on startup. Omit a field to manage it through Discord. Removing a list entry from config leaves the stored record intact. User-defined names retain their original language.
+
+```json
+{
+  "settings": {
+    "categoryId": "CATEGORY_ID",
+    "logChannelId": "LOG_ID",
+    "staffRoleIds": [
+      "ROLE_ID"
+    ]
+  },
+  "generators": [
+    {
+      "triggerChannelId": "VOICE_ID",
+      "mode": "private",
+      "targetCategoryId": "CATEGORY_ID",
+      "template": {
+        "name_pattern": "◇ {username}",
+        "user_limit": 5,
+        "locked": true,
+        "owner_panel": true,
+        "one_per_user": true,
+        "send_panel_in_channel": true,
+        "delete_when_empty": true
+      }
+    }
+  ]
+}
+```
+
+Tests use isolated databases and simulated Discord interactions. Verify permissions and commands on a test guild before production.
